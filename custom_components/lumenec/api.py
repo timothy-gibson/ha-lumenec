@@ -48,6 +48,11 @@ class LumenecClient:
         """HTTP base URL of the device."""
         return f"http://{self.host}:{self.port}"
 
+    @property
+    def web_url(self) -> str:
+        """The device's own settings page (shown as "Visit" on the device in Home Assistant)."""
+        return f"http://{self.host}/" if self.port == DEFAULT_PORT else f"http://{self.host}:{self.port}/"
+
     def _headers(self) -> dict[str, str]:
         if self.api_key:
             return {"Authorization": f"Bearer {self.api_key}"}

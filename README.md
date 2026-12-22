@@ -5,7 +5,7 @@ This custom integration connects [Home Assistant](https://www.home-assistant.io/
 ## Requirements
 
 - A Lumenec device running firmware 1.1 or later, already set up on your Wi-Fi through its setup page.
-- Home Assistant 2025.6 or later.
+- Home Assistant 2025.6 or later. The Lumenec icon shows from Home Assistant 2026.3; older versions show a placeholder.
 
 ## Installation
 
@@ -35,6 +35,8 @@ Devices announce themselves on your network (`_lumenec._tcp`), so they appear un
 2. If the device has an **API key**, paste it. This is the key you copied from the device's setup page.
 
 To add a device by hand, go to **Add integration → Lumenec** and enter its IP address or host name, for example `kitchen-leds.local`.
+
+To open a device's own settings page (pins, sensors, Wi-Fi, firmware updates), use **Visit** on its device page in Home Assistant.
 
 **If you generate a new API key** on the device later, Home Assistant shows a **re-authentication** prompt. Paste the new key there.
 

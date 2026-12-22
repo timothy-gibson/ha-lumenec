@@ -25,7 +25,7 @@ def device_info(coordinator: LumenecCoordinator) -> DeviceInfo:
         manufacturer=info.get("manufacturer", MANUFACTURER),
         model=info.get("model"),
         sw_version=info.get("fw"),
-        configuration_url=coordinator.client.base_url,
+        configuration_url=coordinator.client.web_url,
     )
 
 

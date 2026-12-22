@@ -78,6 +78,7 @@ class FakeClient:
         self.host = HOST
         self.port = 80
         self.base_url = f"http://{HOST}:80"
+        self.web_url = f"http://{HOST}/"
         self.get_info = AsyncMock(return_value=copy.deepcopy(INFO))
         self.get_state = AsyncMock(return_value=copy.deepcopy(STATE))
         self.control = AsyncMock()

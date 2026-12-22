@@ -6,7 +6,7 @@ from homeassistant.components.light import ATTR_BRIGHTNESS, ATTR_TRANSITION
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import ATTR_ENTITY_ID, STATE_OFF, STATE_ON
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import device_registry as dr, entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.lumenec.api import LumenecAuthError, LumenecConnectionError
@@ -41,6 +41,9 @@ async def test_setup_creates_entities(
     assert motion.state == STATE_OFF
     assert motion.attributes["device_class"] == "motion"
     assert hass.states.get("button.kitchen_leds_identify") is not None
+
+    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, DEVICE_ID)})
+    assert device.configuration_url == "http://192.168.1.50/"
 
     registry = er.async_get(hass)
     rssi = registry.async_get("sensor.kitchen_leds_wi_fi_signal")
