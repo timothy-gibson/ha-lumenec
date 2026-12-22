@@ -1,0 +1,55 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Add a Lumenec device",
+        "description": "Enter the address of a Lumenec device.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "api_key": "API key"
+        },
+        "data_description": {
+          "host": "IP address or host name, e.g. kitchen-leds.local",
+          "api_key": "Shown in the device's setup page when you generate it. Leave empty if the device has no API key."
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "Discovered Lumenec device",
+        "description": "Add {name} ({host}) to Home Assistant?",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "Paste the key you copied from the device's setup page."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Enter the new API key",
+        "description": "The API key for {name} is no longer accepted. If you generated a new key on the device, paste it here.",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "api_key_required": "This device is protected with an API key: enter it below",
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid API key",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Device is already configured",
+      "cannot_connect": "Failed to connect",
+      "invalid_discovery": "Invalid discovery information",
+      "reauth_successful": "Re-authentication was successful"
+    }
+  },
+  "entity": {
+    "button": {
+      "restart": { "name": "Restart" },
+      "identify": { "name": "Identify" }
+    }
+  }
+}
